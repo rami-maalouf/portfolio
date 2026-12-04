@@ -1,9 +1,11 @@
 ---
+// tailwind base styles for every page (the removed @astrojs/tailwind integration injected them)
+import '@styles/tailwind.css';
 import ExternalLinks from '@components/ExternalLinks.astro';
 import Navbar from '../components/header/Navbar.astro';
 import BaseHead from '@layouts/components/BaseHead.astro';
 // import BeautifulFog from "@layouts/components/BeautifulFog.astro";
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import Logo from '@components/Logo.astro';
 import Hamburger from '@components/header/Hamburger.astro';
 import NavLinks from '@components/header/NavLinks';
@@ -99,7 +101,7 @@ const {
           monospace;
       }
     </style>
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class="relative overflow-x-hidden">
     <!-- fixed bg -->

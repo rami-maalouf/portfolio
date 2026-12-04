@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
-import vercel from "@astrojs/vercel/serverless";
+import vercel from "@astrojs/vercel";
+import icon from "astro-icon";
 
 import solidJs from "@astrojs/solid-js";
 
@@ -14,18 +14,15 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    tailwind({
-      // Example: Disable injecting a basic `base.css` import on every page.
-      // Useful if you need to define and/or import your own custom `base.css`.
-      config: {
-        applyBaseStyles: false
-      }
-    }),
     solidJs({
       include: ["**/NavLinks.tsx"]
-    })
+    }),
+    icon()
   ],
   devOverlay: true,
+  // astro 7 changed the default to 'jsx', which removes spaces between inline elements.
+  // true keeps the whitespace handling the site had before.
+  compressHTML: true,
   output: 'server',
   adapter: vercel({
     webAnalytics: { enabled: true }
