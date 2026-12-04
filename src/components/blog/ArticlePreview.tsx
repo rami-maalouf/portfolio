@@ -9,12 +9,12 @@ interface Props {
 
 const ArticlePreview: FC<Props> = (props) => {
   const { post } = props;
-  const { data, slug, collection, body } = post;
+  const { data, id, collection, body } = post;
 
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
       <Card className="md:col-span-3">
-        <Card.Title href={`/${collection}/${slug}`}>{data.title}</Card.Title>
+        <Card.Title href={`/${collection}/${id}`}>{data.title}</Card.Title>
         <Card.Eyebrow
           as="time"
           className="md:hidden"
