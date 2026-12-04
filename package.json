@@ -46,7 +46,8 @@
   },
   "pnpm": {
     "overrides": {
-      "rollup": "^4.59.0"
+      "rollup": "^4.59.0",
+      "cross-spawn": "^7.1.0"
     }
   }
 }
